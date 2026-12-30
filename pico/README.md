@@ -1,6 +1,6 @@
 # Pico 4 Pro support — P1 experimental backend
 
-> **2026-12-30 — firmware update:** Pico OS 5.13.7 b9665 boot/root/Magisk 30.7 verified on the physical headset; existing LHSync v2.0.4 daemon and module states retained. Physical tracking and Face Tracking on 5.13.7 are not yet qualified; SELinux is now Enforcing. See the [firmware/EDL evidence and next steps](research/Pico-Enhance-Virtual-Desktop-Integration-Plan.md).
+> **2026-12-30 — firmware update:** Pico OS 5.13.7 b9665 boot/root/Magisk 30.7 verified on the physical headset; existing LHSync v2.0.4 daemon and module states retained. Owner confirmed functional tracking after recalibration and Face Tracking after full PICO Connect restart on 5.13.7; initial calibration/reconnect remains a known limitation. SELinux is Enforcing. See the [firmware/EDL evidence and next steps](research/Pico-Enhance-Virtual-Desktop-Integration-Plan.md).
 
 > **2026-12-30 — last physically qualified 5.11.2 baseline:** the owner-qualified external LighthouseSync **v2.0.4** is the daily-use candidate on Pico 4 Pro / PUI 5.11.2; Face Tracking is restored and Pimax Crystal bypass is verified. The original experimental 1.23 backend below remains observe-only. Read the [current qualification, operational runbook and historical status](research/P3-20261020-Consolidated-Status-and-Execution-Policy.md) before resuming work.
 
