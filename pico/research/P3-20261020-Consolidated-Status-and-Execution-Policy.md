@@ -1,4 +1,76 @@
-# PicoLHSync — consolidated status and execution policy (2026-10-20)
+# PicoLHSync — consolidated status, qualification and execution policy
+
+## Актуальный статус — 2026-12-30
+
+**Решение:** использовать [LighthouseSync v2.0.4](https://github.com/ronaldburns/LighthouseSync/releases/tag/v2.0.4), commit `3a1273fbf6f98bfdf49af9b0edbb177da83daa02`, на собственном Pico 4 Pro. Реальный захват, первоначальная калибровка, работа нескольких устройств, Face Tracking (по подтверждению владельца) и автоматический bypass на Pimax Crystal проверены. Владелец сообщил о нормальной работе и хорошей воспринимаемой точности. **Практически пригодный кандидат, не полная метрологическая квалификация.** Не начинать заново портирование старого backend: внешний кандидат уже включает Frida/DMA reader Uboot, native Omni/Radtan и современный solver. Старый `feature/pico-support`, `e08e2c9d3386f8be49a68861620fa1ed98939ba8` (1.23), остаётся исследовательским baseline OBSERVE ONLY; его geometry/time flags не изменены. Исторические ограничения ниже относятся к старому коду, не к отдельно разрешённому испытанию внешнего релиза.
+
+### Аудит и выбор кандидата
+
+- LHSync 2.0.2 `f40bf4838c6683bb424f6a66e610add6332bf276`: 5/5 выбранных CTest PASS; старый Python discovery 294 теста: 1 CRLF failure, 2 setup errors, 1 skip, затем 15/15 затронутых тестов PASS в audit-copy. Не считать полным чистым suite. P3-H fresh replay 175/176 строк совпали (только wall time отличался), 21/21 conditioned fits, residual 0.36047°, lock held 21.25 s; физическая коррекция старого кода не доказана. Старые archives 66/66 SHA-256 matches.
+- Поиск форков выявил integrated 2.0.4, SekiDesu01/LHSync-Pico4 pico-1 (`2cd7cc61dce68a0b71add568db3557ebf1528f2e`), legacy Uboot 1.28 и другие варианты. Seki и legacy Uboot не устанавливались; они fallback/reference. Ранние планы переноса и статус NOT RUN в утренних audit/recheck отчётах исторические, заменены результатом сегодняшнего запуска.
+
+### Конфигурация и установка
+
+- Pico 4 Pro A8110/PICOA8110, PUI 5.11.2 `smartcm.1725996131`, Magisk root uid=0, SELinux Permissive. Прошивку не меняли. История её первоначальной установки до октября не доказана.
+- PICO Connect 10.6.6 PC/шлем, OpenHouse/Doorman, четыре Lighthouse 2.0 (channels 1/7/10/13). VRCFaceTracking 6.0.0 + Pico4SAFTExtTrackingModule 1.6.1.
+- Windows root `C:\Dev\PicoLHSync-Release-Candidates`. Релиз ZIP шлема `ronaldburns-LighthouseSync-v2.0.4\LighthouseSync-pico-module-2.0.4.zip`, SHA-256 `f7d07ce8ad39fd5a280ce248501fd08a4d97efc48af911d9acd505f347af70dc`; ZIP ПК `LighthouseSync-steamvr-2.0.4.zip`, SHA-256 `d2607e220251323802f3d4e365945fd6f3567181928a6d72cc4f518f6309b812`. Сверены с digest релиза; первый также на Android. Исходники `source-v2.0.4` pinned на SHA релиза.
+- Magisk module `lhsync` v2.0.4 активен, старый `questlhsync_pico` 1.23-pico-p1 сохранён с marker `disable`. Не удалять старый модуль. `lhsyncd` стартует при boot; Frida reader только при подключении PC. Лог шлема: `/dev/.lhsync/lhsyncd.log`.
+- Driver `C:\Dev\PicoLHSync-Release-Candidates\installed-2.0.4\questlhsync` зарегистрирован `vrpathreg adddriver`; старый `C:\Dev\PicoLHSync\driver\questlhsync` не удалён, снят с регистрации. `activateMultipleDrivers=true` уже был. SpaceCalibrator external unregister оказался недостаточным: SteamVR повторно загрузил встроенную DLL. Через VRSettings задано `driver_01spacecalibrator.enable=false`, повторный restart подтвердил отсутствие DLL. Не удалять файлы и не включать два калибратора одновременно.
+- Новый профиль `%LOCALAPPDATA%\LHSync`, старый `%LOCALAPPDATA%\QuestLHSync` сохранён. Manual host в новом settings.json `127.0.0.1:47280`, `adb forward tcp:47280 tcp:47280` доказал отдельный USB TCP test path. В реальной игре LHSync выбирал LAN через discovery, даже при PICO Connect USB. Владелец сообщил также работу PCVR по Wi-Fi. Не смешивать видео PCVR transport и camera TCP; ADB forward не обязателен для LAN игры.
+- Сон: `stay_on_while_plugged_in=3`, `screen_off_timeout=-1`, `sleep_timeout=-1`, `mStayOn=true` и Awake после reboot. Настройки уже были, сегодня не менялись; не гарантируют бессрочный SLAM/камеры без USB и при снятом шлеме. В начале HMD connected, но OpenVR pose 0/20 valid; после надевания и движения 10/10 valid.
+
+### Фактические результаты
+
+| Испытание | Результат | Доказательство / ограничение |
+|---|---|---|
+| USB/ADB/Magisk install/reboot | PASS | PUI 5.11.2 и root сохранены; rollback готов |
+| Реальный USB TCP, 12 s | PASS | 2306 F frames; cam0/1/2/3: 576/577/577/576, timestamp rates 50.00/50.02/50.02/49.95 Hz; 1956 B `pico/mav0`; последние drops 0 faults 0 |
+| Initial physical live alignment | PASS | 09:19:04 host pose → 09:19:16 initial lock (~12 s); 793 sightings, median angular residual 0.2483°, 44/44 status samples locked за 12 s на месте |
+| Multi-device | Owner functional PASS | 3 Vive Trackers + контроллер(ы), 405.8 s aligned/locked, 7181 sightings, median 0.310°, learned delay 44.88 ms. Независимый snapshot 2/3 tracker poses valid, 2/2 controller poses valid. Internal fit_report ~13–18 mm не независимая позиционная точность. |
+| Face Tracking | Owner functional PASS | После конфигурации и полного reset streaming session; отдельные eye channels/OSC packets объективно не измерены |
+| False lock after reconnect | FAIL → owner reports recovery | В пределах одного сеанса решения yaw -170°/87°/147°, `Locked` при неверном пространственном положении. Впоследствии владелец сообщил самостабилизацию. Дефект не считается исправленным. |
+| Pimax Crystal auto-bypass | PASS | OpenVR REF-HMD Pimax, TrackingSystemName и ActualTrackingSystemName `lighthouse`, mode `lighthouse_hmd`, no link, no correction, no window. DLL загружена, CPU не измерен. |
+
+### Эксплуатация, восстановление и evidence
+
+**Pico:** запустить PICO Connect, подключиться к PC, включить SteamVR, станции и хотя бы один Lighthouse tracker/controller, надеть шлем. Медленно посмотреть на минимум 2, предпочтительно 3–4 станции, держать трекеры/контроллеры при себе. Проверить физическое соответствие координат, а не только `aligned/locked`. Если неверно: Overview → Recalibrate, проверить отсутствие SpaceCalibrator/SpaceSync, выключить яркие лампы/закрыть окно, в Developer pages → Cameras проверить ложные detections; оглядеть станции с устройствами рядом с телом. Reset room OpenHouse или границы Pico — только если есть подтверждение смены баз/границ, не по одному false lock. Если воспроизводится, Record session в Diagnostics и сохранить logs privately. При снятии шлема/выходе сегодня был transient no buffers/fault; длительный sleep/wake/reconnect не квалифицирован.
+
+**Crystal:** достаточно закрыть SteamVR и PCVR-сессию Pico, подключить Pimax Crystal с Lighthouse Faceplate и заново запустить SteamVR. Сервис автоматически входит в native `lighthouse_hmd`, не открывает окно, не подключается к Pico и не применяет коррекцию. Не отключать глобально LighthouseSync и не добавлять custom launcher. Режим sticky на время процесса, поэтому при обратной смене также restart SteamVR. Последний переход Crystal→Pico ещё не проверен. Pico в LAN не должен влиять на этот режим по архитектуре; фактический Crystal PASS подтверждён, отдельный CPU benchmark и одновременная активная доступность Pico не тестировались.
+
+#### Face Tracking: PICO Connect
+
+Файл `%APPDATA%\PICO Connect\settings.json`, объект `lab`, изменить только два поля (до исправления 4/0):
+
+```json
+"faceTrackingMode": 1,
+"faceTrackingTransferProtocol": 2
+```
+
+Документация: https://docs.vrcft.io/docs/hardware/vr/pico/pico4pe . На Pico включить Eye/Lip Tracking в LAB. Legacy Pico4SAFTExtTrackingModule 1.6.1 слушает UDP 29765; VRChat OSC UDP 9000, VRCFT local 127.0.0.1. Bound socket не доказывает реальную мимику. После изменения протокола полностью пересоздать PCVR и запускать VRCFT после соединения. На этом ПК прямой запуск VRCFaceTracking.exe из Downloads вызвал FileNotFoundException (не найден ModuleProcess); штатный запуск через Steam `steam://rungameid/3329480` или правильный working directory. Отдельный module process выдавал disposed UdpClient при shutdown/инициализации; не удалять SRanipal modules без установленной необходимости.
+
+Если PICO Connect видит ПК, но кнопка Connect не реагирует: закрыть SteamVR, завершить PC PICO Connect (CloseMainWindow может свернуть его в tray), перезапустить **административным** PowerShell `Restart-Service -Name ps_service` (PICO Streaming Service). Обычный терминал получал access denied; с согласия владельца сделали через UAC; проверены смена PID 5664 → 38812, новый ps_server и Running. Запустить PICO Connect на ПК с working directory `C:\Program Files\PICO Connect`. На шлеме при необходимости сбросить только приложение:
+
+```text
+adb shell am force-stop com.picovr.picostreamassistant
+adb shell am start -n com.picovr.picostreamassistant/.ui.MainActivity
+```
+
+Новый Connect, SteamVR, VRCFT. Владелец подтвердил восстановление Face Tracking. Не менять прошивку, границы или Steam Guard ради этого.
+
+#### Rollback (только при необходимости)
+
+- `C:\Dev\PicoLHSync-Release-Candidates\rollback-before-2.0.4` содержит `questlhsync_pico.tar`, `openvrpaths.vrpath`, `steamvr.vrsettings`, `old-driver`, `app-state` (старые headsets/stations). Tar SHA-256 `a75509116545ee9a3b3b107b314b230db33760aca3eff31dd2846f3054e60d37`, архив также на TrueNAS. Для отката закрыть SteamVR, восстановить требуемую регистрацию и settings с учётом новых драйверов, disable `lhsync`, снять disable marker у `questlhsync_pico`, reboot. Старый experimental backend не является принятым live correction release. Селективно удалить тестовый forward при необходимости `adb forward --remove tcp:47280`.
+- `C:\Dev\PicoLHSync-Release-Candidates\rollback-before-face-fix\settings.original.json`, SHA-256 `bfe2a4577bce4619962850206d539cb39bf3ba3f16c2975c85a8e77dd47c7c8f`; новый файл в момент записи SHA-256 `ea1c7e283bc0a3171b775577d6436fe2df50076f317d1d28e67db5fad72d14c3`. Для отката закрыть PICO Connect, восстановить исходные два значения (4/0) или файл если других изменений не было; restart ps_service и PCVR. Прошивку не откатывать.
+
+#### Evidence и дальнейший шаг
+
+Canonical SMB `\\192.168.23.63\Torrents\Codex\PicoLHSync\Audit-20261230\` (Google Drive — downstream mirror). На момент закрытия записи **14/14 ранее опубликованных sidecar SHA-256** независимо проверены повторным чтением SMB. Индекс: audit/recheck/Uboot preflight; connected preflight; USB qualification; SteamVR diagnostic и tracker recheck; alignment PASS; multidevice/face diagnostic, face fix, session recovery; false-lock; Crystal autodisable PASS; old module TAR. Точные имена и хеши в `*.sha256` на SMB. Не публиковать private calibrations, serials и raw recordings в GitHub.
+
+Приоритет: обычное использование 2.0.4, не возобновлять старый reverse engineering без воспроизводимого дефекта. При необходимости целевые проверки Crystal→Pico, холодный старт/reconnect/recenter и sleep/wake, количественная точность по физическим измерениям, несколько часов Wi-Fi, повторяемость false locks при освещении. Если воспроизводится — диагностическая запись и анализ минимального upstream fix. Без измерений не заявлять миллиметровую точность, устранение всех false locks или готовность собственного fork. Сегодня firmware, новый продуктовый репозиторий, upstream PR и release не менялись.
+
+---
+
+## Исторический статус 2026-10-20 — сохранён для собственного backend 1.23
 
 **Branch:** `feature/pico-support`
 **Baseline reviewed:** `6f43cf3a602c0ad8a62e314e784016d7b0cf8d31`
