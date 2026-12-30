@@ -2171,3 +2171,5 @@ Current operational setup and rollback, separate from P3 research:
 120 Hz tearing investigation: owner reproduced native shell tear; single-parameter xrDisplayRefreshRate 72.0 -> 120.0 applied, boot and native target 120 verified; optical result pending, thermal peak 91.9 C. Exact backup available; DTBO unchanged. See latest plan section.
 
 Owner reports tear persists after 120 logical alignment; optical FAIL. 110 Hz not established (no vendor 110 panel table). Stock 90 baseline thermal comparison recommended; no new device writes.
+
+Stock DTBO and HMD lib restored, boot PASS and stock 72/90 exposed; saved aligned 120 ZIP. Native 72 still hot after reboot, 90 PCVR thermal qualification pending. 110 timing-only FDT prepared, not flashable; driver/panel/calibration gates unresolved. See latest plan section.
