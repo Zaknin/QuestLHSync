@@ -2167,3 +2167,5 @@ Current operational setup and rollback, separate from P3 research:
 2026-12-31 update: all six enhancements installed; PicoIndexBridge takeover and LHSync instrumented PASS; owner accepted mouth tracking after fit adjustment and Balanced cadence. Experimental exact b9665 Sharp DTBO flashed with verified backup and boot. Active kernel timing 120 Hz and Android SurfaceFlinger period 8.333 ms verified. Optical acceptance, sustained thermal stability and VD/SteamVR 120 Hz pending; see latest section of linked plan. Do not live-switch panel modes; retain exact stock rollback.
 
 2026-12-31 live update: VD 120 selectable without patch; SteamVR 120.37 presentations/s, VRChat 60 submits/s, 60.37 reprojected/s, zero dropped in 8 s. Owner observes one horizontal tear on head rotation; optical acceptance and long-session thermal qualification PARTIAL. See latest plan section.
+
+120 Hz tearing investigation: owner reproduced native shell tear; single-parameter xrDisplayRefreshRate 72.0 -> 120.0 applied, boot and native target 120 verified; optical result pending, thermal peak 91.9 C. Exact backup available; DTBO unchanged. See latest plan section.
