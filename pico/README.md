@@ -2169,3 +2169,5 @@ Current operational setup and rollback, separate from P3 research:
 2026-12-31 live update: VD 120 selectable without patch; SteamVR 120.37 presentations/s, VRChat 60 submits/s, 60.37 reprojected/s, zero dropped in 8 s. Owner observes one horizontal tear on head rotation; optical acceptance and long-session thermal qualification PARTIAL. See latest plan section.
 
 120 Hz tearing investigation: owner reproduced native shell tear; single-parameter xrDisplayRefreshRate 72.0 -> 120.0 applied, boot and native target 120 verified; optical result pending, thermal peak 91.9 C. Exact backup available; DTBO unchanged. See latest plan section.
+
+Owner reports tear persists after 120 logical alignment; optical FAIL. 110 Hz not established (no vendor 110 panel table). Stock 90 baseline thermal comparison recommended; no new device writes.

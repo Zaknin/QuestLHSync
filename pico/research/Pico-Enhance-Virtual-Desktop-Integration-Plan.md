@@ -285,3 +285,13 @@ Status: experimental single-parameter runtime config alignment applied; boot and
 - Next: owner visually A/B in native menu at same pose/scene. If no benefit, retain or revert only after evaluating 120 logical target and thermals; consider one-variable late-latch experiment only after cool-down and further evidence. No arbitrary panel register changes, no mode switch away from locked 120. Rollback config: copy verified device backup back to /data/adb/modules/pico4_120hz/system/etc/pvr/pxr_config.txt, reboot, verify hashes and 120.
 
 Canonical verified evidence: \\192.168.23.63\Torrents\Codex\PicoLHSync\Audit-20261230\Pico-b9665-120Hz-Tear-RefreshAlignment-20261231.md SHA-256 029cc580c039c120da980be78f2015be11b6e8266caf5bd8d30dac43ca2ef350.
+
+
+
+# Pico 4 Pro b9665 — 110 Hz feasibility and thermal baseline
+Status: 120 logical target alignment PASS, optical tear FAIL (owner reports persistent tear despite 72 Hz retry stopping). 110 Hz not yet qualified, no device changes.
+- Historical project records and canonical Dec 30 evidence searched: no comparable GPU temperature capture for stock 90 Hz found. Battery values ~30.5–32.0 C were not GPU measurements. At 120 Hz VD startup 70.9–80.6 C GPU per PxrMetric, live VD/VRChat peak 87.6 C, native 120 compositor after alignment peak 91.9 C. Latest thermalservice snapshot reports GPU 64.9 and 72.7 C, status 0; different telemetry and workload, no matched A/B. Temperature causation of tearing unproven.
+- Stock exact Sharp entry 7 contains supported DFPS [90,72], minimum 72, maximum 90, panel default 90, vendor post-72 and post-90 NT57900 90 bytes each and post-120 53 bytes. No post-110 table. Upstream all-to-config0 mapping and forced SDK config rate explicitly 120; live DFPS downswitch known to black-screen. 110 therefore requires a separately validated cold-boot locked profile with exact DTBO, panel timing/init and logical runtime calibration; VD 110 negotiation unproven. Merely editing frequency prop or 120 constants is not sufficient. At unchanged geometry, 110 vs 120 reduces nominal scanout clock by 8.33%, frame budget 8.333 -> 9.091 ms; no guaranteed temperature or tearing benefit.
+- Recommended next: cool headset, use verified original 90 Hz rollback to measure native/VD same-scene GPU sensor, workload and optical baseline, compare 120 only if useful and safe. Prepare 110 feasibility offline; no new partition writes or live mode switching without explicit authority and validated candidate. Prefer stock 90 for regular use until thermal and optical stability established.
+
+Canonical verified evidence: \\192.168.23.63\Torrents\Codex\PicoLHSync\Audit-20261230\Pico-b9665-110Hz-Feasibility-20261231.md SHA-256 309143da1eaf2baa98b6dc3f503599066d3e69c59bb1d3c8cf6625b005b04f60.
