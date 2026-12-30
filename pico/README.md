@@ -2162,4 +2162,4 @@ been authorized. `OBSERVE ONLY`; `exact_time=false`.
 
 Current operational setup and rollback, separate from P3 research:
 [Pico enhancement and Virtual Desktop plan](research/Pico-Enhance-Virtual-Desktop-Integration-Plan.md).
-5.13.7/Magisk/LHSync and legacy PICO Connect face tracking accepted by owner; PicoFacialBridge 0.9.0 and UnifiedPicoModule 0.6.0 installed with verified backup; actual Bridge LAN transport PASS; owner subsequently accepted Face Tracking, LighthouseSync and microphone in Virtual Desktop. Brief tracking pauses, continuous/reconnect behavior and valid morphology cadence remain open. Next: PicoET-Enhance preflight.
+5.13.7/Magisk/LHSync and legacy PICO Connect face tracking accepted by owner; PicoFacialBridge 0.9.0 and UnifiedPicoModule 0.6.0 installed with verified backup; actual Bridge LAN transport PASS; owner subsequently accepted Face Tracking, LighthouseSync and microphone in Virtual Desktop. Brief tracking pauses, continuous/reconnect behavior and valid morphology cadence remain open. PicoET-Enhance 2.9.0 installed and rebooted; injection ready on Enforcing with 90/90 Hz configured. Actual worn-headset VD qualification pending.
