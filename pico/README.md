@@ -4,7 +4,7 @@
 
 > **2026-12-30 — last physically qualified 5.11.2 baseline:** the owner-qualified external LighthouseSync **v2.0.4** is the daily-use candidate on Pico 4 Pro / PUI 5.11.2; Face Tracking is restored and Pimax Crystal bypass is verified. The original experimental 1.23 backend below remains observe-only. Read the [current qualification, operational runbook and historical status](research/P3-20261020-Consolidated-Status-and-Execution-Policy.md) before resuming work.
 
-> **Next PCVR direction (2026-12-30):** Virtual Desktop, Pico OS 5.13.7 (boot/root verified; full rollback and PCVR pending), and six WolalaQAQ components: [integration plan](research/Pico-Enhance-Virtual-Desktop-Integration-Plan.md). Not installed or qualified yet; preserve the working 5.11.2 baseline.
+> **PCVR direction (2026-12-31):** all six WolalaQAQ components installed. PicoIndexBridge 1.0.6 boot/connection verified; worn SteamVR menu takeover and Pimax regression pending. Standalone native Knuckles alignment requires a real head-mounted tracker, absent here. See [integration plan](research/Pico-Enhance-Virtual-Desktop-Integration-Plan.md).
 
 > **Current execution policy (2026-10-20):** The owner has removed the rootless-only requirement for PicoLHSync experiments. Root/`su -c` is permitted for diagnostic and camera-reader work on the owned rooted Pico 4 Pro; an unprivileged alternative is **not** an acceptance prerequisite. See [consolidated status and active policy](research/P3-20261020-Consolidated-Status-and-Execution-Policy.md). Historical rootless NO-GO results remain historically accurate, not a project stop. Pico live Lighthouse correction remains `OBSERVE ONLY` pending actual geometry/time validation.
 
