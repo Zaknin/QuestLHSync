@@ -2157,3 +2157,9 @@ host-only probe is developed. The original
 continue to govern deployment. **No live driver, camera,
 SLAM, F timestamp or factory calibration changes** have
 been authorized. `OBSERVE ONLY`; `exact_time=false`.
+
+### Pico PCVR operational integration (2026-12-30)
+
+Current operational setup and rollback, separate from P3 research:
+[Pico enhancement and Virtual Desktop plan](research/Pico-Enhance-Virtual-Desktop-Integration-Plan.md).
+5.13.7/Magisk/LHSync and legacy PICO Connect face tracking accepted by owner; PicoFacialBridge 0.9.0 and UnifiedPicoModule 0.6.0 installed with verified backup; actual Bridge LAN transport PASS, valid expression/Virtual Desktop avatar E2E pending.
