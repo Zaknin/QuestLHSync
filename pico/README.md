@@ -2173,3 +2173,5 @@ Current operational setup and rollback, separate from P3 research:
 Owner reports tear persists after 120 logical alignment; optical FAIL. 110 Hz not established (no vendor 110 panel table). Stock 90 baseline thermal comparison recommended; no new device writes.
 
 Stock DTBO and HMD lib restored, boot PASS and stock 72/90 exposed; saved aligned 120 ZIP. Native 72 still hot after reboot, 90 PCVR thermal qualification pending. 110 timing-only FDT prepared, not flashable; driver/panel/calibration gates unresolved. See latest plan section.
+
+2026-12-31 upstream 120 Hz tear audit: complete; physical repair blocked (USB ADB absent). Owner selected 120, abandoned 110. Latest original v1.2.1 already includes bottom-edge late-latch fix; sole fork older, no verified b9665 motion-tear solution. Next: reinstall guarded aligned candidate when connected, isolate panel/host phase with one controlled screen cycle and then compositor timing A/B. No device changes during research. See latest plan section and verified TrueNAS audit.
